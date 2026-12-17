@@ -13,5 +13,3 @@ I make tools that turn a single illustration into something that moves, and I ru
 I build and run [Aipictors](https://www.aipictors.com), an illustration-sharing and image-generation platform. The stack is Cloudflare Workers / D1 / R2, serverless GPU workers on RunPod, payments, plus web and iOS clients.
 
 `TypeScript` `React` `Vue` `Hono` `Cloudflare Workers` `Electron` `Python` `Swift`
-
-<sub>Avatar and banner are drawn in code: <a href="assets/jito.py">jito.py</a>, 64×64 px.</sub>

@@ -1,35 +1,36 @@
-"""Profile README banner in the avatar's palette. Usage: banner.py OUT.png AVATAR_64px_source.png"""
+"""Profile README banner in the avatar's palette. Usage: banner.py OUT.png AVATAR.png"""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-S = 4                      # pixel scale
-W, H = 320, 64             # logical pixels -> 1280x256
-BG, BG2 = (20, 16, 26), (30, 24, 38)
-PINK, PALE, DIM = (255, 120, 176), (255, 222, 234), (130, 112, 140)
+W, H = 1280, 256
+BG = (13, 15, 22)                 # blazer black
+BLUE = (4, 138, 253)              # avatar background
+WHITE, DIM = (242, 244, 250), (128, 136, 156)
 
 img = Image.new("RGB", (W, H), BG)
-px = img.load()
-for y in range(H):
-    for x in range(W):
-        if (x + y) % 2 == 0 and (y < 3 or y >= H - 3 or (x * 7 + y * 3) % 23 == 0):
-            px[x, y] = BG2
+d = ImageDraw.Draw(img)
+# faint grid, like a sheet of graph paper
+for x in range(0, W, 32):
+    d.line((x, 0, x, H), fill=(19, 22, 31))
+for y in range(0, H, 32):
+    d.line((0, y, W, y), fill=(19, 22, 31))
+d.rectangle((0, H - 6, W, H), fill=BLUE)
 
-# avatar face, 1:1 logical pixels, framed
-av = Image.open(sys.argv[2]).convert("RGB").resize((64, 64), Image.NEAREST).crop((8, 4, 56, 52))
-img.paste(av, (14, 8))
-d0 = ImageDraw.Draw(img)
-d0.rectangle((13, 7, 62, 56), outline=PINK)
+# avatar, cropped to the face and framed in blue
+av = Image.open(sys.argv[2]).convert("RGB")
+s = av.width
+av = av.crop((int(s * .20), int(s * .10), int(s * .80), int(s * .70))).resize((196, 196), Image.LANCZOS)
+d.rectangle((42, 22, 42 + 196 + 7, 22 + 196 + 7), fill=BLUE)
+img.paste(av, (46, 26))
 
-big = img.resize((W * S, H * S), Image.NEAREST)
-d = ImageDraw.Draw(big)
 mono = "/System/Library/Fonts/SFNSMono.ttf"
 f1 = ImageFont.truetype(mono, 64)
 f2 = ImageFont.truetype(mono, 26)
-x0 = 80 * S
-d.text((x0, 50), "nakatsuka-k", font=f1, fill=PALE)
+x0 = 300
+d.text((x0, 46), "nakatsuka-k", font=f1, fill=WHITE)
 line = "$ one picture -> something that moves"
-d.text((x0, 136), line, font=f2, fill=PINK)
+d.text((x0, 134), line, font=f2, fill=BLUE)
 d.text((x0, 178), "  mabataki · liven · cloudflare · gpu infra", font=f2, fill=DIM)
 tw = d.textlength(line, font=f2)
-d.rectangle((x0 + tw + 10, 138, x0 + tw + 24, 166), fill=PALE)
-big.save(sys.argv[1])
+d.rectangle((x0 + tw + 10, 136, x0 + tw + 24, 164), fill=WHITE)
+img.save(sys.argv[1])
