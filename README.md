@@ -14,4 +14,4 @@ I build and run [Aipictors](https://www.aipictors.com), an illustration-sharing 
 
 `TypeScript` `React` `Vue` `Hono` `Cloudflare Workers` `Electron` `Python` `Swift`
 
-<sub>Avatar and banner are drawn in code: <a href="assets/eye.py">eye.py</a>, 40×40 px.</sub>
+<sub>Avatar and banner are drawn in code: <a href="assets/jito.py">jito.py</a>, 64×64 px.</sub>
